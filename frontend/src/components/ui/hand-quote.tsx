@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { handFont } from "@/lib/fonts-hand";
 import { motion } from "@/lib/motion/attributes";
 
 /**
@@ -21,6 +22,8 @@ export function HandQuote({
     <figure
       {...(reveal === "scroll" ? motion("quote") : {})}
       className={cn(
+        // The font's variable is set here: only pages with a quote load it (lib/fonts-hand.ts).
+        handFont.variable,
         "font-hand text-2xl leading-[1.08] uppercase",
         tilted && "-rotate-6",
         reveal === "intro" && "motion-intro-quote",

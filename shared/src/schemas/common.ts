@@ -1,10 +1,13 @@
 import { z } from "zod";
+import fr from "zod/v4/locales/fr.js";
 
 // Customer-facing text is French: Zod's built-in messages too (custom messages override them).
 // Every schema imports this file, so the locale is always set before any validation.
+// The French locale is imported on its own: `z.locales.fr()` would bundle all ~45 Zod locales
+// into the browser JavaScript of every page (it slowed the product page down on mobile).
 // In the browser Zod never compiles code with `new Function` (jitless): the site's
 // Content-Security-Policy forbids eval, and even Zod's test of it is reported as a violation.
-z.config({ ...z.locales.fr(), jitless: "window" in globalThis });
+z.config({ ...fr(), jitless: "window" in globalThis });
 
 export const CATEGORIES = ["hoodie", "sweatshirt", "tshirt"] as const;
 export const categorySchema = z.enum(CATEGORIES, { error: "Choisissez une catégorie valide." });

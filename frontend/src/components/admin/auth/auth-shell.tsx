@@ -3,7 +3,7 @@ import path from "node:path";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { authSansFont } from "@/lib/fonts";
+import { authSansFont } from "@/lib/fonts-auth";
 
 // The login, forgot password and new password pages (design/admin-login.png).
 //

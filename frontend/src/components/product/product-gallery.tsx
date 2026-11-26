@@ -42,7 +42,10 @@ export function ProductGallery({ images }: { images: readonly GalleryImage[] }) 
               src={image.src}
               alt={image.alt}
               fill
-              preload={i === 0}
+              // The first photo is the page's LCP (ad visitors land here on mobile): fetched at
+              // once with a high priority, ahead of fonts and scripts. The others load lazily.
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { bodyFont, displayFont, handFont } from "@/lib/fonts";
+import { bodyFont, bodyFontOnDemand, displayFont, displayFontOnDemand } from "@/lib/fonts";
 import "./globals.css";
 
 const description =
@@ -37,7 +37,12 @@ export const metadata: Metadata = {
  */
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="fr" className={`${displayFont.variable} ${bodyFont.variable} ${handFont.variable}`}>
+    <html
+      lang="fr"
+      className={[displayFont, displayFontOnDemand, bodyFont, bodyFontOnDemand]
+        .map((font) => font.variable)
+        .join(" ")}
+    >
       <body>{children}</body>
     </html>
   );
