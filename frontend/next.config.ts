@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@rassm/shared"],
   poweredByHeader: false,
 
+  // `next upgrade --agent` uses the security policy (upgrade only for a published advisory).
+  experimental: {
+    agentUpgrade: "security",
+  },
+
   // next/image resizes the Cloudinary photos and serves WebP / AVIF to each screen.
   images: {
     remotePatterns: [
