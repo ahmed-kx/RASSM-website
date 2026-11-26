@@ -115,3 +115,54 @@
     outline-offset: 3px;
   }
 }
+
+/*
+ * Page intro of the hero texts (.motion-intro, step with [--intro-step:N], start opacity with
+ * [--intro-from:X]) and of the hero handwritten quote (.motion-intro-quote). Pure CSS: it plays
+ * from the very first paint, needs no JavaScript and never leaves the text hidden. Transform and
+ * opacity only; nothing at all with reduced motion. See CLAUDE.md > Animations.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-intro {
+    animation: motion-intro 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--intro-step, 0) * 90ms);
+  }
+  .motion-intro-quote {
+    animation: motion-intro-quote 1100ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
+  }
+  .motion-intro-quote svg {
+    transform-origin: left center;
+    animation: motion-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) 1200ms both;
+  }
+}
+
+@keyframes motion-intro {
+  from {
+    opacity: var(--intro-from, 0);
+    transform: translate3d(0, 14px, 0);
+  }
+}
+/* Adds to the quote's own tilt (Tailwind's `rotate`), so it turns into place. */
+@keyframes motion-intro-quote {
+  from {
+    opacity: 0;
+    transform: rotate(6deg) translate3d(0, 10px, 0);
+  }
+}
+@keyframes motion-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Lenis smooth scroll (computers only, started by the motion runtime). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

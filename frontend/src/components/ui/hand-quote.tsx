@@ -1,23 +1,29 @@
 import { cn } from "@/lib/cn";
+import { motion } from "@/lib/motion/attributes";
 
 /**
  * Handwritten side quote (Covered By Your Grace), slightly rotated, with a short
- * hand-drawn line under it.
+ * hand-drawn line under it. It fades and turns into place, its line drawn after:
+ * `reveal="scroll"` when it scrolls into view, `reveal="intro"` on load (a hero).
  */
 export function HandQuote({
   lines,
   tilted = true,
+  reveal = "scroll",
   className,
 }: {
   lines: readonly string[];
   tilted?: boolean;
+  reveal?: "scroll" | "intro";
   className?: string;
 }) {
   return (
     <figure
+      {...(reveal === "scroll" ? motion("quote") : {})}
       className={cn(
         "font-hand text-2xl leading-[1.08] uppercase",
         tilted && "-rotate-6",
+        reveal === "intro" && "motion-intro-quote",
         className,
       )}
     >

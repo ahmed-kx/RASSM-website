@@ -18,6 +18,8 @@
     "@rassm/shared": "workspace:*",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "5.104.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.28",
     "next": "^16.4.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

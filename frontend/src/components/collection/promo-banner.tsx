@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { SectionLabel } from "@/components/ui/section-label";
+import { motion } from "@/lib/motion/attributes";
 import { routes } from "@/lib/routes";
 
 /** "Nouveau Drop 001" banner under the product grid. */
@@ -10,7 +11,7 @@ export function PromoBanner() {
       aria-labelledby="drop-banner-title"
       className="grid overflow-hidden md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
     >
-      <div className="relative min-h-[220px] text-paper md:min-h-[260px]">
+      <div {...motion("photo")} className="relative min-h-[220px] text-paper md:min-h-[260px]">
         <Image
           src="/images/collection/drop-banner.jpg"
           alt="Jeune homme en hoodie noir assis sur des marches en béton, tête baissée"
@@ -30,6 +31,7 @@ export function PromoBanner() {
       </div>
       <div className="flex flex-col justify-center bg-onyx px-6 py-10 text-paper md:px-6 lg:px-8">
         <h2
+          {...motion("lines")}
           id="drop-banner-title"
           className="font-display text-[1.75rem] leading-[1.05] font-medium uppercase md:text-[1.35rem] lg:text-[1.65rem] xl:text-[1.9rem]"
         >

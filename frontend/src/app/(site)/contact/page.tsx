@@ -10,6 +10,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { SectionTitle } from "@/components/ui/section-title";
+import { motion, parallax } from "@/lib/motion/attributes";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -32,8 +33,9 @@ export default function ContactPage() {
       <section aria-labelledby="contact-form-title" className="bg-bone">
         <Container className="grid gap-12 py-12 md:grid-cols-2 md:gap-10 md:py-14 lg:grid-cols-[1.2fr_0.95fr_0.8fr] lg:gap-12 lg:py-6">
           <div className="md:col-span-2 lg:col-span-1 lg:py-8">
-            <SectionLabel>Envoyez-nous un message</SectionLabel>
+            <SectionLabel reveal>Envoyez-nous un message</SectionLabel>
             <SectionTitle
+              reveal
               id="contact-form-title"
               className="mt-3 text-[2.25rem] md:text-[2.6rem] lg:text-[2.6rem]"
             >
@@ -48,8 +50,12 @@ export default function ContactPage() {
             <ContactChannels />
           </div>
 
-          <div className="relative hidden min-h-[420px] bg-graphite md:block lg:my-0">
+          <div
+            {...motion("photo")}
+            className="relative hidden min-h-[420px] overflow-hidden bg-graphite md:block lg:my-0"
+          >
             <Image
+              {...parallax()}
               src="/images/contact/contact-side.jpg"
               alt="Jeune homme de dos en hoodie RASSM, montant un escalier en béton"
               fill

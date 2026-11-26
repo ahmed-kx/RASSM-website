@@ -1,22 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { CloseIcon } from "@/components/ui/icons";
 import { SIZE_GUIDE_FIT } from "@/content/size-guide";
+import { lockPageScroll } from "@/lib/motion/scroll-lock";
 import { routes } from "@/lib/routes";
 import { SizeGuideTable } from "./size-guide-table";
 
-/** "Guide des tailles" link opening a modal with the size table (native <dialog>). */
+/**
+ * "Guide des tailles" link opening a modal with the size table (native <dialog>). The page
+ * behind does not scroll while it is open (scroll lock, smooth scroll stopped).
+ */
 export function SizeGuideDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const unlockScroll = useRef<(() => void) | null>(null);
+
+  // Leaving the page with the dialog open (its "Comment prendre vos mesures" link) fires no
+  // close event: release the lock anyway.
+  useEffect(() => () => unlockScroll.current?.(), []);
+
+  const open = () => {
+    const element = dialog.current;
+    if (!element || element.open) return;
+    element.showModal();
+    unlockScroll.current = lockPageScroll();
+  };
 
   return (
     <>
       <button
         type="button"
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onClick={open}
         className="text-xs text-ash underline underline-offset-4 hover:text-ink"
       >
         Guide des tailles
@@ -24,6 +40,11 @@ export function SizeGuideDialog() {
       <dialog
         ref={dialog}
         aria-labelledby="size-guide-title"
+        // Every way of closing (button, backdrop, Escape) ends here.
+        onClose={() => {
+          unlockScroll.current?.();
+          unlockScroll.current = null;
+        }}
         // Click on the backdrop closes the dialog.
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();

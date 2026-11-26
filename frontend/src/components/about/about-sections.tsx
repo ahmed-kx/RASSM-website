@@ -6,6 +6,7 @@ import { HandQuote } from "@/components/ui/hand-quote";
 import { CirclesIcon, GlobeIcon, SparkleIcon } from "@/components/ui/icons";
 import { SectionLabel } from "@/components/ui/section-label";
 import { SectionTitle } from "@/components/ui/section-title";
+import { motion, parallax } from "@/lib/motion/attributes";
 import { routes } from "@/lib/routes";
 
 /** Photo banner under the transparent header: "Plus que des vêtements." */
@@ -13,6 +14,7 @@ export function AboutHero() {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-paper">
       <Image
+        {...parallax("hero")}
         src="/images/about/about-hero.jpg"
         alt="Jeune homme en hoodie noir RASSM assis sur un escalier en béton brut"
         fill
@@ -25,19 +27,20 @@ export function AboutHero() {
         className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/55 to-ink/30 md:bg-linear-to-r md:from-ink/90 md:via-ink/50 md:to-ink/10"
       />
       <Container className="relative flex min-h-[380px] flex-col justify-end pt-28 pb-10 md:min-h-[400px] md:pb-12 lg:justify-center lg:pt-24 lg:pb-12">
-        <SectionLabel className="text-mist">À propos de RASSM</SectionLabel>
-        <SectionTitle as="h1" className="mt-4 lg:text-[4rem]">
+        <SectionLabel className="motion-intro text-mist">À propos de RASSM</SectionLabel>
+        <SectionTitle as="h1" className="motion-intro mt-4 [--intro-step:1] lg:text-[4rem]">
           Plus que
           <br />
           des vêtements.
         </SectionTitle>
-        <p className="mt-5 max-w-md text-[15px] leading-relaxed text-mist md:text-base">
+        <p className="motion-intro mt-5 max-w-md text-[15px] leading-relaxed text-mist [--intro-step:2] md:text-base">
           RASSM est une marque de mode urbaine créative, née de vraies personnes, de vraies émotions
           et d&apos;une vision plus profonde. Nous créons plus que des vêtements : une toile pour ce
           qui vit en vous.
         </p>
         <HandQuote
           lines={["Mêmes", "pensées.", "Histoires", "différentes."]}
+          reveal="intro"
           className="absolute top-1/2 right-6 hidden -translate-y-1/3 text-[1.6rem] text-paper md:block lg:right-16"
         />
       </Container>
@@ -50,8 +53,12 @@ export function AboutStory() {
   return (
     <section aria-labelledby="story-title" className="bg-bone">
       <div className="mx-auto grid max-w-[1536px] gap-8 px-4 py-6 sm:px-6 md:grid-cols-2 md:py-8 lg:grid-cols-[1.05fr_0.95fr_1.05fr] lg:gap-10 lg:px-10 lg:py-5">
-        <div className="relative aspect-[4/3] bg-graphite md:aspect-auto md:min-h-[360px]">
+        <div
+          {...motion("photo")}
+          className="relative aspect-[4/3] overflow-hidden bg-graphite md:aspect-auto md:min-h-[360px]"
+        >
           <Image
+            {...parallax()}
             src="/images/about/about-story-1.jpg"
             alt="Jeune homme de dos en t-shirt RASSM crème, imprimé croquis dans le dos"
             fill
@@ -61,8 +68,9 @@ export function AboutStory() {
         </div>
 
         <div className="flex flex-col justify-center py-4 md:py-8 lg:py-10">
-          <SectionLabel>Notre histoire</SectionLabel>
+          <SectionLabel reveal>Notre histoire</SectionLabel>
           <SectionTitle
+            reveal
             id="story-title"
             className="mt-3 text-[2.25rem] md:text-[2.6rem] lg:text-[2.75rem]"
           >
@@ -70,7 +78,10 @@ export function AboutStory() {
             <br />
             en chacun de nous.
           </SectionTitle>
-          <div className="mt-5 space-y-3 text-[15px] leading-relaxed text-ash">
+          <div
+            {...motion("reveal")}
+            className="mt-5 space-y-3 text-[15px] leading-relaxed text-ash"
+          >
             <p>
               RASSM est né d&apos;une vérité simple : certains sentiments ne se disent pas, ils se
               dessinent.
@@ -88,8 +99,12 @@ export function AboutStory() {
           </Button>
         </div>
 
-        <div className="relative isolate aspect-[4/3] overflow-hidden bg-graphite text-paper md:col-span-2 md:aspect-[16/7] lg:col-span-1 lg:aspect-auto lg:min-h-[360px]">
+        <div
+          {...motion("photo")}
+          className="relative isolate aspect-[4/3] overflow-hidden bg-graphite text-paper md:col-span-2 md:aspect-[16/7] lg:col-span-1 lg:aspect-auto lg:min-h-[360px]"
+        >
           <Image
+            {...parallax()}
             src="/images/about/about-story-2.jpg"
             alt="Jeune femme en hoodie noir RASSM, assise devant un mur en béton"
             fill
@@ -134,6 +149,7 @@ export function AboutValues() {
       className="relative isolate overflow-hidden bg-onyx text-paper"
     >
       <Image
+        {...parallax()}
         src="/images/about/about-values.jpg"
         alt=""
         fill
@@ -146,18 +162,23 @@ export function AboutValues() {
       />
       <Container className="grid gap-12 py-14 md:py-16 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-10 lg:py-14">
         <div>
-          <SectionLabel className="text-mist">Nos valeurs</SectionLabel>
-          <SectionTitle id="values-title" className="mt-4">
+          <SectionLabel reveal className="text-mist">
+            Nos valeurs
+          </SectionLabel>
+          <SectionTitle reveal id="values-title" className="mt-4">
             Ce que nous
             <br />
             défendons.
           </SectionTitle>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-mist">
+          <p {...motion("reveal")} className="mt-5 max-w-md text-[15px] leading-relaxed text-mist">
             RASSM repose sur l&apos;authenticité, la créativité et la liberté. Nous croyons en ceux
             qui pensent autrement, qui ressentent profondément et qui s&apos;expriment sans limites.
           </p>
         </div>
-        <ul className="grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-paper/25">
+        <ul
+          {...motion("stagger")}
+          className="grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-paper/25"
+        >
           {VALUES.map(({ title, lines, Icon }) => (
             <li key={title} className="flex flex-col items-center px-4 py-2 text-center sm:py-6">
               <Icon className="text-paper" />

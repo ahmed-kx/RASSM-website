@@ -22,21 +22,26 @@ import {
 import { PIXEL_CURRENCY, getMetaTracking, trackMetaEvent } from "@/lib/analytics/meta-pixel";
 import { OrderError, placeProductOrder } from "@/lib/data/orders";
 import { toServerErrors } from "@/lib/form-errors";
+import { scrollToElement } from "@/lib/motion/smooth-scroll";
 import { useFormTimer } from "@/lib/form-timer";
 import { routes } from "@/lib/routes";
 
 /** Id of the order form section: the mobile sticky button scrolls to it. */
 export const ORDER_FORM_ID = "commander";
 
-/** Scrolls to the first invalid field (color and size come first, above the form) and focuses it. */
+/**
+ * Scrolls to the first invalid field (color and size come first, above the form) and focuses it
+ * at once: the focus never waits for the scroll.
+ */
 function revealFirstError(root: HTMLElement | null) {
   const invalid = root?.querySelector<HTMLElement>('[aria-invalid="true"]');
   if (!invalid) return;
-  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  invalid.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "auto" });
+  scrollToElement(invalid, "center");
+  // The field itself before any button of the group (the size group holds "Guide des tailles").
   const focusable = invalid.matches("input, select, textarea, button")
     ? invalid
-    : invalid.querySelector<HTMLElement>("input:not(:disabled), select, textarea, button");
+    : (invalid.querySelector<HTMLElement>("input:not(:disabled), select, textarea") ??
+      invalid.querySelector<HTMLElement>("button"));
   focusable?.focus({ preventScroll: true });
 }
 

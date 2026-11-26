@@ -7,6 +7,7 @@ import { InstagramIcon, LinkIcon, PhoneIcon, WhatsAppIcon } from "@/components/u
 import { SectionLabel } from "@/components/ui/section-label";
 import { SectionTitle } from "@/components/ui/section-title";
 import { CONTACT } from "@/content/contact";
+import { motion, parallax } from "@/lib/motion/attributes";
 import { routes } from "@/lib/routes";
 
 /** Photo banner under the transparent header: "Parlons-en." */
@@ -14,6 +15,7 @@ export function ContactHero() {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-paper">
       <Image
+        {...parallax("hero")}
         src="/images/contact/contact-hero.jpg"
         alt=""
         fill
@@ -26,16 +28,17 @@ export function ContactHero() {
         className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/50 to-ink/30 md:bg-linear-to-r md:from-ink/85 md:via-ink/45 md:to-ink/10"
       />
       <Container className="relative flex min-h-[340px] flex-col justify-end pt-28 pb-10 md:pb-12 lg:min-h-[360px] lg:justify-center lg:pt-20 lg:pb-8">
-        <SectionLabel className="text-mist">Contact</SectionLabel>
-        <SectionTitle as="h1" className="mt-4">
+        <SectionLabel className="motion-intro text-mist">Contact</SectionLabel>
+        <SectionTitle as="h1" className="motion-intro mt-4 [--intro-step:1]">
           Parlons-en.
         </SectionTitle>
-        <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist md:text-base">
+        <p className="motion-intro mt-4 max-w-sm text-[15px] leading-relaxed text-mist [--intro-step:2] md:text-base">
           Une question, une collaboration ou simplement envie de partager vos pensées ? Nous serions
           ravis de vous lire.
         </p>
         <HandQuote
           lines={["Mêmes", "pensées.", "Histoires", "différentes."]}
+          reveal="intro"
           className="absolute top-1/2 right-6 hidden -translate-y-1/3 text-[1.6rem] text-paper md:block lg:right-16"
         />
       </Container>
@@ -83,8 +86,10 @@ function Channel({
 export function ContactChannels() {
   return (
     <div>
-      <SectionLabel as="h2">Autres moyens de nous joindre</SectionLabel>
-      <ul className="mt-8 space-y-8">
+      <SectionLabel reveal as="h2">
+        Autres moyens de nous joindre
+      </SectionLabel>
+      <ul {...motion("stagger")} className="mt-8 space-y-8">
         <Channel Icon={WhatsAppIcon} title="WhatsApp" note="Réponse rapide sur WhatsApp.">
           <a
             href={CONTACT.whatsapp.href}
@@ -146,6 +151,7 @@ export function FaqBand() {
       className="relative isolate overflow-hidden bg-onyx text-paper"
     >
       <Image
+        {...parallax()}
         src="/images/contact/contact-faq.jpg"
         alt=""
         fill
@@ -159,14 +165,17 @@ export function FaqBand() {
       />
       <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-8">
         <div>
-          <SectionLabel className="text-mist">Questions fréquentes</SectionLabel>
+          <SectionLabel reveal className="text-mist">
+            Questions fréquentes
+          </SectionLabel>
           <h2
+            {...motion("lines")}
             id="faq-band-title"
             className="mt-3 font-display text-3xl leading-none font-medium uppercase md:text-[2.6rem]"
           >
             Besoin d&apos;une réponse rapide&nbsp;?
           </h2>
-          <p className="mt-3 text-[15px] text-mist">
+          <p {...motion("reveal")} className="mt-3 text-[15px] text-mist">
             Livraison, échanges, tailles : retrouvez les réponses dans notre FAQ.
           </p>
         </div>
@@ -189,17 +198,25 @@ export function BrandLocation() {
   return (
     <section aria-labelledby="brand-title" className="grid bg-bone lg:grid-cols-[44%_56%]">
       <div className="px-4 py-12 sm:px-6 md:py-14 lg:py-12 lg:pr-10 lg:pl-[max(3rem,calc((100vw-1440px)/2+3rem))]">
-        <SectionLabel>Notre marque</SectionLabel>
-        <SectionTitle id="brand-title" className="mt-4 text-[2.25rem] md:text-5xl lg:text-[3rem]">
+        <SectionLabel reveal>Notre marque</SectionLabel>
+        <SectionTitle
+          reveal
+          id="brand-title"
+          className="mt-4 text-[2.25rem] md:text-5xl lg:text-[3rem]"
+        >
           Une marque algérienne.
         </SectionTitle>
-        <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ash">
+        <p {...motion("reveal")} className="mt-5 max-w-md text-[15px] leading-relaxed text-ash">
           RASSM est née en Algérie. Nos pièces sont livrées dans les 58 wilayas, et vous payez à la
           livraison.
         </p>
       </div>
-      <div className="relative isolate min-h-64 overflow-hidden bg-onyx text-paper md:min-h-80">
+      <div
+        {...motion("photo")}
+        className="relative isolate min-h-64 overflow-hidden bg-onyx text-paper md:min-h-80"
+      >
         <Image
+          {...parallax()}
           src="/images/contact/algeria-map.jpg"
           alt="Carte stylisée de l'Algérie"
           fill

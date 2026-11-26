@@ -2,8 +2,12 @@ import type { ReactNode } from "react";
 import { MetaPixelPageView } from "@/components/analytics/meta-pixel-page-view";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteMotion } from "@/components/motion/site-motion";
 
-/** The public site: skip link, header, footer and the Meta Pixel (never on the dashboard). */
+/**
+ * The public site: skip link, header, footer, the Meta Pixel and the animations with the smooth
+ * scroll (never on the dashboard).
+ */
 export default function SiteLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <>
@@ -17,6 +21,7 @@ export default function SiteLayout({ children }: Readonly<{ children: ReactNode 
       <main id="contenu">{children}</main>
       <SiteFooter />
       <MetaPixelPageView />
+      <SiteMotion />
     </>
   );
 }

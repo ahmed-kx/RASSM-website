@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { SectionTitle } from "@/components/ui/section-title";
 import { cn } from "@/lib/cn";
+import { motion, parallax } from "@/lib/motion/attributes";
 
 /**
  * Customer info pages (Livraison, Échanges, Guide des tailles, FAQ): dark band over a
@@ -24,6 +25,7 @@ export function InfoPage({
     <>
       <section className="relative isolate overflow-hidden bg-onyx text-paper">
         <Image
+          {...parallax("hero")}
           src="/images/about/about-values.jpg"
           alt=""
           fill
@@ -36,11 +38,11 @@ export function InfoPage({
           className="absolute inset-0 -z-10 bg-linear-to-r from-onyx/95 via-onyx/85 to-onyx/65"
         />
         <Container className="pt-28 pb-10 md:pt-32 md:pb-12 lg:pt-36 lg:pb-14">
-          <SectionLabel className="text-mist">{label}</SectionLabel>
-          <SectionTitle as="h1" className="mt-4 max-w-3xl">
+          <SectionLabel className="motion-intro text-mist">{label}</SectionLabel>
+          <SectionTitle as="h1" className="motion-intro mt-4 max-w-3xl [--intro-step:1]">
             {title}
           </SectionTitle>
-          <div className="mt-5 max-w-2xl space-y-3 text-[15px] leading-relaxed text-mist md:text-base">
+          <div className="motion-intro mt-5 max-w-2xl space-y-3 text-[15px] leading-relaxed text-mist [--intro-step:2] md:text-base">
             {intro}
           </div>
         </Container>
@@ -69,6 +71,7 @@ export function InfoSection({
   return (
     <section aria-labelledby={id} className={className}>
       <h2
+        {...motion("lines")}
         id={id}
         className="font-display text-[1.85rem] leading-none font-medium uppercase md:text-[2.2rem]"
       >

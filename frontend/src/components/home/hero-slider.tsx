@@ -34,7 +34,8 @@ const controlButton =
 /**
  * Home hero: fading photo slider with fixed brand text on the left.
  * Auto-plays, pauses on hover or keyboard focus, and never auto-plays when the
- * visitor prefers reduced motion.
+ * visitor prefers reduced motion. The texts and the quote play the CSS page intro
+ * (.motion-intro, globals.css): the title starts nearly visible and nothing waits for JavaScript.
  */
 export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
   const [index, setIndex] = useState(0);
@@ -105,20 +106,20 @@ export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
       />
 
       <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-end px-4 pt-28 pb-24 sm:px-6 md:justify-center md:pb-20 lg:px-12">
-        <h1 className="font-display text-[clamp(4.5rem,17vw,9.75rem)] leading-[0.82] font-semibold tracking-[-0.01em]">
+        <h1 className="motion-intro font-display text-[clamp(4.5rem,17vw,9.75rem)] leading-[0.82] font-semibold tracking-[-0.01em] [--intro-from:0.4]">
           RASSM
         </h1>
-        <p className="mt-5 text-[12px] font-semibold tracking-wide-label uppercase md:mt-6 md:ml-[0.35em] md:text-[15px]">
+        <p className="motion-intro mt-5 text-[12px] font-semibold tracking-wide-label uppercase [--intro-step:1] md:mt-6 md:ml-[0.35em] md:text-[15px]">
           Dessiner ce qu&apos;on ne peut pas dire.
         </p>
-        <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-paper/90 md:mt-8 md:text-base">
+        <p className="motion-intro mt-6 max-w-sm text-[15px] leading-relaxed text-paper/90 [--intro-step:2] md:mt-8 md:text-base">
           Plus qu&apos;un vêtement.
           <br />
           Une toile pour ce qui vit en vous.
           <br />
           L&apos;art, l&apos;identité et tout ce qu&apos;il y a entre les deux.
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+        <div className="motion-intro mt-8 flex flex-col gap-3 [--intro-step:3] sm:flex-row sm:gap-4">
           <Button href={routes.collection} variant="filled" surface="dark" withArrow>
             Découvrir le Drop 001
           </Button>
@@ -130,6 +131,7 @@ export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
 
       <HandQuote
         lines={["Certaines", "choses", "vivent mieux", "dans l'art."]}
+        reveal="intro"
         className="absolute top-[20%] right-[7%] hidden text-[1.7rem] lg:block"
       />
 

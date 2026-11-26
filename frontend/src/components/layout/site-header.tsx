@@ -7,6 +7,7 @@ import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
 import { MAIN_NAV } from "@/content/navigation";
 import { cn } from "@/lib/cn";
+import { lockPageScroll } from "@/lib/motion/scroll-lock";
 import { routes } from "@/lib/routes";
 
 const iconButton =
@@ -103,14 +104,13 @@ function MobileMenu({ pathname, onClose }: { pathname: string; onClose: () => vo
 
   useEffect(() => {
     closeButton.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockPageScroll();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      unlockScroll();
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [onClose]);

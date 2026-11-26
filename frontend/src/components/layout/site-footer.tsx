@@ -5,6 +5,8 @@ import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
 import { CONTACT } from "@/content/contact";
 import { FOOTER_COLUMNS, SOCIAL_LINKS, type SocialNetwork } from "@/content/navigation";
+import { cn } from "@/lib/cn";
+import { motion } from "@/lib/motion/attributes";
 import { NewsletterForm } from "./newsletter-form";
 
 const SOCIAL_ICONS: Record<SocialNetwork, ComponentType<SVGProps<SVGSVGElement>>> = {
@@ -15,18 +17,39 @@ const SOCIAL_ICONS: Record<SocialNetwork, ComponentType<SVGProps<SVGSVGElement>>
 
 const columnTitle = "text-[11px] font-semibold tracking-button uppercase";
 
-export function SiteFooter() {
-  const copyright = `© ${new Date().getFullYear()} RASSM. Tous droits réservés.`;
+const DEVELOPER = { name: "Ahmed Zemmouche", href: "https://github.com/ahmed-kx" } as const;
 
+/** Bottom line: copyright and the developer credit. */
+function FooterCredits({ className }: { className?: string }) {
   return (
-    <footer className="border-t border-line bg-bone text-ink">
+    <div className={cn("space-y-1 text-xs text-ash", className)}>
+      <p>© {new Date().getFullYear()} RASSM. Tous droits réservés.</p>
+      <p>
+        Développé par{" "}
+        <a
+          href={DEVELOPER.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-ash/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+        >
+          {DEVELOPER.name}
+          <span className="sr-only"> (nouvel onglet)</span>
+        </a>
+      </p>
+    </div>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer {...motion("fade")} className="border-t border-line bg-bone text-ink">
       <Container className="grid gap-10 py-12 lg:grid-cols-[1.3fr_3fr_1.5fr] lg:gap-10 lg:py-14">
         <div>
           <Logo className="text-[2.25rem]" />
           <p lang="en" className="mt-2 text-[9px] font-semibold tracking-wide-label uppercase">
             Draw what you can&apos;t say.
           </p>
-          <p className="mt-10 hidden text-xs text-ash lg:block">{copyright}</p>
+          <FooterCredits className="mt-10 hidden lg:block" />
         </div>
 
         <nav aria-label="Liens du pied de page" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -85,7 +108,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="text-xs text-ash lg:hidden">{copyright}</p>
+        <FooterCredits className="lg:hidden" />
       </Container>
     </footer>
   );

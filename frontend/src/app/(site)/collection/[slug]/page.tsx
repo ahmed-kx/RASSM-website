@@ -13,6 +13,7 @@ import { BoxIcon, ExchangeIcon, TruckIcon } from "@/components/ui/icons";
 import { SectionLabel } from "@/components/ui/section-label";
 import { getDeliveryFees } from "@/lib/data/delivery";
 import { getProductBySlug, getProducts } from "@/lib/data/products";
+import { MOTION_OFF } from "@/lib/motion/attributes";
 import { routes } from "@/lib/routes";
 
 /** Pre-renders the product pages at build time; without the API, pages render on demand. */
@@ -82,7 +83,11 @@ export default async function ProductPage({ params }: PageProps<"/collection/[sl
       </nav>
 
       <ProductOrderProvider product={product} deliveryFees={deliveryFees}>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+        {/* No animation on the order: choosing and ordering never wait for one. */}
+        <div
+          {...MOTION_OFF}
+          className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14"
+        >
           <div className="lg:sticky lg:top-8 lg:self-start">
             <ProductOrderGallery />
           </div>

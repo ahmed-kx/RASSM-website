@@ -4,6 +4,7 @@ import { formatPrice } from "@rassm/shared";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { scrollToElement } from "@/lib/motion/smooth-scroll";
 import { ORDER_FORM_ID, useProductOrder } from "./product-order-provider";
 
 /**
@@ -31,9 +32,7 @@ export function StickyOrderButton() {
 
   const scrollToForm = () => {
     const section = document.getElementById(ORDER_FORM_ID);
-    if (!section) return;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    section.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+    if (section) scrollToElement(section, "start");
   };
 
   return (

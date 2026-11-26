@@ -22,6 +22,8 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { ChevronDownIcon, CloseIcon, FilterIcon, GridIcon, ListIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
+import { motion } from "@/lib/motion/attributes";
+import { lockPageScroll } from "@/lib/motion/scroll-lock";
 import { FiltersPanel } from "./filters-panel";
 
 const GRID_IMAGE_SIZES = "(min-width: 1280px) 22vw, (min-width: 768px) 31vw, 50vw";
@@ -120,7 +122,10 @@ export function CollectionView({
           {visible.length === 0 ? (
             <EmptyState onReset={resetFilters} />
           ) : filters.view === "grid" ? (
-            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 xl:gap-4">
+            <ul
+              {...motion("stagger")}
+              className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 xl:gap-4"
+            >
               {visible.map((product) => (
                 <li key={product.id}>
                   <ProductCard product={product} imageSizes={GRID_IMAGE_SIZES} />
@@ -286,14 +291,13 @@ function FiltersDrawer({
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     closeButton.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockPageScroll();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      unlockScroll();
       document.removeEventListener("keydown", onKeyDown);
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
     };

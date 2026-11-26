@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
 import { Container } from "@/components/ui/container";
 import { BoxIcon, ShieldCheckIcon, TruckIcon } from "@/components/ui/icons";
+import { motion } from "@/lib/motion/attributes";
 
 const PROMISES: readonly {
   title: string;
@@ -20,7 +21,10 @@ export function TrustBar() {
   return (
     <section aria-label="Nos engagements" className="border-y border-line bg-bone">
       <Container>
-        <ul className="divide-y divide-line md:grid md:grid-cols-3 md:divide-x md:divide-y-0 md:divide-ink/40 md:py-6">
+        <ul
+          {...motion("stagger")}
+          className="divide-y divide-line md:grid md:grid-cols-3 md:divide-x md:divide-y-0 md:divide-ink/40 md:py-6"
+        >
           {PROMISES.map(({ title, text, Icon }) => (
             <li
               key={title}
